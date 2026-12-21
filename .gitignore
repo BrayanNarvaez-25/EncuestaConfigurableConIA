@@ -1,0 +1,17 @@
+# Variables de entorno (solo se versionan los ejemplos)
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilados
+node_modules/
+vendor/
+dist/
+
+# Registros y temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Configuración local de Claude Code
+.claude/settings.local.json
