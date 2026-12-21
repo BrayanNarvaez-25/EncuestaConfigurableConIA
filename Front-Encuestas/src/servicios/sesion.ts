@@ -1,56 +1,46 @@
-import { CUENTAS_PRUEBA } from '../datos/datosIniciales';
 import type { CuentaPrueba, SesionUsuario } from '../tipos';
+import { borrarToken, guardarToken, obtenerToken, peticion } from './clienteApi';
 
-const CLAVE_SESION = 'guia_negocio_sesion_v2';
 const CLAVE_SIDEBAR_FIJADO = 'guia_negocio_sidebar_fijado_v1';
 
-/**
- * Valida que el objeto recuperado de localStorage corresponda a una sesión válida.
- */
-function esSesionValida(valor: unknown): valor is SesionUsuario {
-  if (typeof valor !== 'object' || valor === null) {
-    return false;
-  }
-  const candidato = valor as Partial<SesionUsuario>;
-  return (
-    candidato.activa === true &&
-    typeof candidato.nombre === 'string' &&
-    typeof candidato.iniciales === 'string' &&
-    typeof candidato.correo === 'string' &&
-    (candidato.rol === 'administrador' || candidato.rol === 'participante') &&
-    typeof candidato.iniciadaEn === 'string'
-  );
-}
+/** Cuentas de demostración que crea el seeder del back; se muestran en la pantalla de acceso. */
+const CUENTAS_DEMOSTRACION: CuentaPrueba[] = [
+  {
+    correo: 'admin@guianegocio.com',
+    contrasena: 'admin123',
+    nombre: 'Administrador General',
+    iniciales: 'AG',
+    rol: 'administrador',
+    etiquetaRol: 'Administrador',
+  },
+  {
+    correo: 'participante@guianegocio.com',
+    contrasena: 'demo123',
+    nombre: 'Emprendedor Demo',
+    iniciales: 'ED',
+    rol: 'participante',
+    etiquetaRol: 'Participante',
+  },
+];
 
-/**
- * Devuelve las cuentas de prueba disponibles para mostrar en la pantalla de acceso.
- * En una fase posterior, esto se eliminará al conectar con autenticación real en Laravel.
- */
 export async function listarCuentasPrueba(): Promise<CuentaPrueba[]> {
-  return CUENTAS_PRUEBA.map((cuenta) => ({ ...cuenta }));
+  return CUENTAS_DEMOSTRACION.map((cuenta) => ({ ...cuenta }));
 }
 
-/**
- * Consulta si existe una sesión activa en localStorage.
- * En una fase posterior, se reemplazará por: GET /api/sesion
- */
+/** Devuelve la sesión del token guardado, o null si no hay o ya no es válido. GET /api/sesion */
 export async function obtenerSesion(): Promise<SesionUsuario | null> {
+  if (!obtenerToken()) {
+    return null;
+  }
+
   try {
-    const crudo = window.localStorage.getItem(CLAVE_SESION);
-    if (!crudo) {
-      return null;
-    }
-    const analizado: unknown = JSON.parse(crudo);
-    return esSesionValida(analizado) ? analizado : null;
+    return await peticion<SesionUsuario>('/sesion', { sinRedireccion: true });
   } catch {
     return null;
   }
 }
 
-/**
- * Inicia sesión validando correo y contraseña contra las cuentas de prueba.
- * En una fase posterior, se reemplazará por: POST /api/login
- */
+/** Inicia sesión y guarda el token. POST /api/login */
 export async function iniciarSesion(
   correo: string,
   contrasena: string,
@@ -62,41 +52,27 @@ export async function iniciarSesion(
     throw new Error('Ingresa tu correo electrónico y contraseña para continuar.');
   }
 
-  const cuenta = CUENTAS_PRUEBA.find(
-    (item) =>
-      item.correo.toLowerCase() === correoLimpio && item.contrasena === contrasenaLimpia,
-  );
+  const { token, sesion } = await peticion<{ token: string; sesion: SesionUsuario }>('/login', {
+    metodo: 'POST',
+    cuerpo: { correo: correoLimpio, contrasena: contrasenaLimpia },
+  });
 
-  if (!cuenta) {
-    throw new Error(
-      'Correo o contraseña incorrectos. Verifica los datos o usa una cuenta de prueba.',
-    );
-  }
-
-  const sesion: SesionUsuario = {
-    activa: true,
-    nombre: cuenta.nombre,
-    iniciales: cuenta.iniciales,
-    correo: cuenta.correo,
-    rol: cuenta.rol,
-    iniciadaEn: new Date().toISOString(),
-  };
-
-  window.localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
-  return { ...sesion };
+  guardarToken(token);
+  return sesion;
 }
 
-/**
- * Cierra la sesión activa.
- * En una fase posterior, se reemplazará por: POST /api/logout
- */
+/** Cierra la sesión activa. POST /api/logout */
 export async function cerrarSesion(): Promise<void> {
-  window.localStorage.removeItem(CLAVE_SESION);
+  try {
+    await peticion('/logout', { metodo: 'POST', sinRedireccion: true });
+  } catch {
+    // Aunque el servidor no responda, la sesión se cierra en este navegador
+  } finally {
+    borrarToken();
+  }
 }
 
-/**
- * Lee la preferencia de barra lateral fijada en escritorio.
- */
+/** Lee la preferencia de barra lateral fijada en escritorio. */
 export async function obtenerSidebarFijado(): Promise<boolean> {
   try {
     return window.localStorage.getItem(CLAVE_SIDEBAR_FIJADO) === 'true';
@@ -105,9 +81,7 @@ export async function obtenerSidebarFijado(): Promise<boolean> {
   }
 }
 
-/**
- * Guarda la preferencia de barra lateral fijada en escritorio.
- */
+/** Guarda la preferencia de barra lateral fijada en escritorio. */
 export async function guardarSidebarFijado(fijado: boolean): Promise<void> {
   window.localStorage.setItem(CLAVE_SIDEBAR_FIJADO, fijado ? 'true' : 'false');
 }
