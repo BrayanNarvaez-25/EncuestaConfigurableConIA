@@ -35,3 +35,5 @@
 | F9-02 | 9 | `docker compose down` y `up -d` | ✅ |
 | F9-03 | 9 | El mismo envío después de levantar | ✅ |
 | F9-04 | 9 | Logs de la API | ✅ |
+| F9-05 | 9 | Pull Requests 1 a 9 fusionados | ✅ |
+| F9-06 | 9 | Historial sin coautores | ✅ |
