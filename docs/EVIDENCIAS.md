@@ -12,8 +12,14 @@
 | F2-03 | 2 | `git status` limpio, sin `.env` | ✅ |
 | F3-01 | 3 | `migrate:fresh --seed` completo | ✅ |
 | F3-02 | 3 | Tablas y 6 preguntas sembradas | ✅ |
-| F4-01 | 4 | Rutas de la API | Pendiente |
+| F4-01 | 4 | Rutas de la API | ✅ |
 | F4-02 | 4 | Envío sin pregunta obligatoria (422) | ✅ |
 | F4-03 | 4 | Envío válido (201) | ✅ |
 | F4-04a | 4 | Crear pregunta sin token (401) | ✅ |
 | F4-04b | 4 | Crear pregunta como participante (403) | ✅ |
+| F5-01 | 5 | Pregunta obligatoria nueva en `/admin` | ✅ |
+| F5-02 | 5 | Error al enviar sin la pregunta obligatoria | ✅ |
+| F5-03 | 5 | Envío exitoso con sugerencias | ✅ |
+| F5-04 | 5 | Pregunta desactivada ya no aparece | ✅ |
+| F5-05 | 5 | `POST /api/envios` con estado 201 en Network | ✅ |
+| F5-06 | 5 | Vista móvil con el menú abierto | ✅ |
