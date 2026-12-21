@@ -169,6 +169,7 @@ export function Encuesta({ esAdmin }: EncuestaProps) {
       const comentarioLimpio = comentarios[pregunta.id]?.trim();
       const respuesta: Respuesta = {
         preguntaId: pregunta.id,
+        opcionId: opcion.id,
         textoPregunta: pregunta.texto,
         valor: opcion.texto,
         ...(comentarioLimpio ? { comentario: comentarioLimpio } : {}),

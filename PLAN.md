@@ -53,3 +53,11 @@ Sin regla de 500 caracteres: queda para el TDD de la Fase 6.
 3. **Administración:** crear, editar y cambiar banderas de preguntas, y listar envíos.
 4. JSON en camelCase con `id` como texto (API Resources), según la sección 3.
 5. Comprobar con `route:list` y peticiones reales; PR, capturas F4-01 a F4-04 y merge.
+
+## Fase 5 — Conectar el front · `feat/frontend-api-integration` (2026-12-20)
+
+1. `clienteApi.ts` con token Bearer, mensajes de error del servidor y cierre de sesión ante 401.
+2. Reescribir `preguntas.ts`, `envios.ts` y `sesion.ts` con las mismas firmas; dejan de usar `datosIniciales.ts`.
+3. Añadir `opcionId` a `Respuesta` y enviarlo desde `Encuesta.tsx`. El diseño no cambia.
+4. `lint`, `build` y recorrido de los 4 casos en un navegador automatizado.
+5. PR, capturas F5-01 a F5-06 y merge.

@@ -21,6 +21,8 @@ export interface Pregunta {
 
 export interface Respuesta {
   preguntaId: string;
+  /** Opción elegida; es null en el historial si esa opción se eliminó después. */
+  opcionId: string | null;
   /** Copia literal del texto de la pregunta al momento de responder para preservar el historial. */
   textoPregunta: string;
   /** Texto de la opción seleccionada. */
