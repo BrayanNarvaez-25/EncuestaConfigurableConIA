@@ -12,4 +12,15 @@ Planes aprobados por fase.
 4. Dos commits (`chore: initialize repository structure` y `docs: add project specification`), sin incluir todavía `Front-Encuestas/`.
 5. Verificar la autoría, subir a `main` y tomar las capturas F0-01 y F0-02.
 
-**Aviso para la Fase 1:** `Front-Encuestas/` tiene su propio `.git`. Se propone moverlo a una copia de respaldo fuera del proyecto, sin borrarlo.
+**Aviso para la Fase 1:** `Front-Encuestas/` tiene su propio `.git`. Se propone moverlo a una copia de respaldo, sin borrarlo.
+
+## Fase 1 — Importar y limpiar el front · `chore/import-frontend` (aprobado el 2026-12-20)
+
+**Ajuste pedido:** todo queda dentro de `C:\EncuestaConfigurableConIA`; el respaldo en `respaldos/` y las capturas en `evidencias-encuesta/`, ambas ignoradas por Git.
+
+1. Mover `Front-Encuestas/.git` a `respaldos/front-encuestas.git`.
+2. Commit del front sin modificaciones: `chore(frontend): import prototype from front-encuestas`.
+3. Quitar `@google/genai`, `express`, `@types/express`, `dotenv`, `tsx`, `tailwindcss`, `@tailwindcss/vite`, `autoprefixer`, `esbuild`, el script `clean`, el plugin de `src/assets`, `DISABLE_HMR`, `metadata.json`, `bun.lock` y `public/assets/aistudio/`; dejar `VITE_API_URL=/api` en `.env.example`.
+4. Puerto 5173 y proxy de `/api` hacia `http://localhost:8000`.
+5. Regenerar `package-lock.json` y comprobar `lint`, `build` y la pantalla.
+6. Push, PR y capturas F1-01 a F1-03. El merge lo hace Brayan.
