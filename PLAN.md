@@ -23,4 +23,15 @@ Planes aprobados por fase.
 3. Quitar `@google/genai`, `express`, `@types/express`, `dotenv`, `tsx`, `tailwindcss`, `@tailwindcss/vite`, `autoprefixer`, `esbuild`, el script `clean`, el plugin de `src/assets`, `DISABLE_HMR`, `metadata.json`, `bun.lock` y `public/assets/aistudio/`; dejar `VITE_API_URL=/api` en `.env.example`.
 4. Puerto 5173 y proxy de `/api` hacia `http://localhost:8000`.
 5. Regenerar `package-lock.json` y comprobar `lint`, `build` y la pantalla.
-6. Push, PR y capturas F1-01 a F1-03. El merge lo hace Brayan.
+6. Push, PR y capturas F1-01 a F1-03.
+
+## Fase 2 — Esqueleto y Docker · `feat/docker-environment` (2026-12-20)
+
+**Ajuste pedido:** Claude hace los merges, abre Docker Desktop y avanza sin esperar aprobación.
+
+1. Crear Laravel 12 en `Back-Encuestas/` con la imagen `composer:2`, fijando PHP 8.3 en Composer.
+2. `Dockerfile`, `.dockerignore`, `docker-compose.yml` (`db` con healthcheck y volumen `db_data`; `backend` en el puerto 8000) y los `.env.example`.
+3. `preparar.ps1` idempotente.
+4. Forzar SQLite en `phpunit.xml` para que las pruebas nunca borren la base de desarrollo.
+5. Comprobar `docker compose ps`, `/up` y que `git status` no muestre ningún `.env`.
+6. Push, PR, capturas F2-01 a F2-03 y merge.
