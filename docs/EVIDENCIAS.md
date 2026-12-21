@@ -29,3 +29,5 @@
 | F6-04 | 6 | Suite completa en PASS tras el refactor | ✅ |
 | F7-01 | 7 | Workflow en verde con los dos trabajos | ✅ |
 | F7-02 | 7 | Checks del PR en verde antes del merge | ✅ |
+| F8-01 | 8 | Ejecución en `main` con el trabajo `docker-image` | ✅ |
+| F8-02 | 8 | Artefacto de la imagen con el SHA | ✅ |
