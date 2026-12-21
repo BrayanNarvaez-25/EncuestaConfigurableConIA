@@ -13,5 +13,9 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Carpetas locales que no se publican
+evidencias-encuesta/
+respaldos/
+
 # Configuración local de Claude Code
 .claude/settings.local.json

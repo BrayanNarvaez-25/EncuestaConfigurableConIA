@@ -5,6 +5,7 @@ Lee `ESPECIFICACION.md` antes de trabajar. Este archivo resume sus reglas obliga
 ## Ajustes acordados (prevalecen sobre la especificación)
 - El front vive en `Front-Encuestas/` (no `frontend/`) y el back en `Back-Encuestas/` (no `backend/`).
 - El código, los comentarios, los mensajes y los nombres de las pruebas van en español, como en el front.
+- Todo se hace dentro de `C:\EncuestaConfigurableConIA`; no se usa `C:\proyectos`.
 
 ## Autoría
 - Autor y committer: únicamente `BrayanNarvaez-25 <brayann251107g@gmail.com>`, configurado en el repositorio (sin `--global`).
@@ -24,7 +25,7 @@ Lee `ESPECIFICACION.md` antes de trabajar. Este archivo resume sus reglas obliga
 
 ## Capturas
 - Mostrar el bloque `📸 CAPTURA REQUERIDA — <ID>` y no cambiar nada hasta recibir "captura <ID> lista".
-- Registrar cada una en `docs/EVIDENCIAS.md`. Las imágenes se guardan en `C:\proyectos\evidencias-encuesta\`.
+- Registrar cada una en `docs/EVIDENCIAS.md`. Las imágenes se guardan en `evidencias-encuesta\` (ignorada por Git).
 
 ## Límites
 - Prohibido: `docker compose down -v`, subir `.env` reales o secretos, reescribir historial publicado, borrar archivos del front no pedidos y cambiar su diseño visual.
