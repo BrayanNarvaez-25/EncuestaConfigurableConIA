@@ -43,3 +43,13 @@ Planes aprobados por fase.
 3. `UserSeeder` (2 cuentas de demostración) y `PreguntaSeeder` (6 preguntas copiadas de `datosIniciales.ts`), repetibles sin duplicar. No hay envíos iniciales que sembrar.
 4. Comprobar con `migrate:fresh --seed`, comparar los textos con el front, repetir el seed y consultar las tablas.
 5. Commits separados, PR, capturas F3-01 y F3-02 y merge.
+
+## Fase 4 — API · `feat/survey-api` (2026-12-20)
+
+Sin regla de 500 caracteres: queda para el TDD de la Fase 6.
+
+1. **Autenticación:** Sanctum (`install:api`), middleware `admin`, `login`, `logout`, `sesion` y mensajes en español.
+2. **Encuesta pública:** preguntas activas y `POST /api/envios` con FormRequest y transacción.
+3. **Administración:** crear, editar y cambiar banderas de preguntas, y listar envíos.
+4. JSON en camelCase con `id` como texto (API Resources), según la sección 3.
+5. Comprobar con `route:list` y peticiones reales; PR, capturas F4-01 a F4-04 y merge.
