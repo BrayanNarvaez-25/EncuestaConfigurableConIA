@@ -27,3 +27,5 @@
 | F6-02 | 6 | TDD rojo: comentario de 501 caracteres en FAIL | ✅ |
 | F6-03 | 6 | TDD verde: la misma prueba en PASS | ✅ |
 | F6-04 | 6 | Suite completa en PASS tras el refactor | ✅ |
+| F7-01 | 7 | Workflow en verde con los dos trabajos | ✅ |
+| F7-02 | 7 | Checks del PR en verde antes del merge | ✅ |
