@@ -69,3 +69,10 @@ Sin regla de 500 caracteres: queda para el TDD de la Fase 6.
 3. **Verde:** `max:500` en el FormRequest.
 4. **Refactor:** extraer el límite y los mensajes, y correr toda la suite.
 5. PR, capturas F6-01 a F6-04 (una en cada paso) y merge.
+
+## Fase 7 — Integración continua · `ci/github-actions` (2026-12-20)
+
+1. `.github/workflows/ci.yml` en cada `push` y `pull_request`.
+2. Trabajo `backend-tests`: PHP 8.3, Composer y `php artisan test` con SQLite.
+3. Trabajo `frontend-build`: Node 22, `npm ci`, `lint` y `build`.
+4. PR, esperar los checks en verde, capturas F7-01 y F7-02 y merge.
