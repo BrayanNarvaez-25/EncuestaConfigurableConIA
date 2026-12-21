@@ -4,3 +4,6 @@
 |---|---|---|---|
 | F0-01 | 0 | Versiones de las herramientas e identidad de Git | ✅ |
 | F0-02 | 0 | Repositorio inicial en GitHub | ✅ |
+| F1-01 | 1 | Front importado y `package.json` sin restos de AI Studio | ✅ |
+| F1-02 | 1 | Pantalla de acceso en `http://localhost:5173` | ✅ |
+| F1-03 | 1 | Archivos cambiados del PR #1 antes del merge | ✅ |
