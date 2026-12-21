@@ -35,3 +35,11 @@ Planes aprobados por fase.
 4. Forzar SQLite en `phpunit.xml` para que las pruebas nunca borren la base de desarrollo.
 5. Comprobar `docker compose ps`, `/up` y que `git status` no muestre ningún `.env`.
 6. Push, PR, capturas F2-01 a F2-03 y merge.
+
+## Fase 3 — Base de datos · `feat/database-schema` (2026-12-20)
+
+1. Migraciones: `rol` en `users` y tablas `preguntas`, `opciones`, `envios`, `respuestas`.
+2. Modelos `Pregunta`, `Opcion`, `Envio`, `Respuesta` con relaciones y casts.
+3. `UserSeeder` (2 cuentas de demostración) y `PreguntaSeeder` (6 preguntas copiadas de `datosIniciales.ts`), repetibles sin duplicar. No hay envíos iniciales que sembrar.
+4. Comprobar con `migrate:fresh --seed`, comparar los textos con el front, repetir el seed y consultar las tablas.
+5. Commits separados, PR, capturas F3-01 y F3-02 y merge.

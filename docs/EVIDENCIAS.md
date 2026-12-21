@@ -10,3 +10,5 @@
 | F2-01 | 2 | Contenedores `db` (healthy) y `backend` en marcha | ✅ |
 | F2-02 | 2 | Respuesta de salud en `http://localhost:8000/up` | ✅ |
 | F2-03 | 2 | `git status` limpio, sin `.env` | ✅ |
+| F3-01 | 3 | `migrate:fresh --seed` completo | ✅ |
+| F3-02 | 3 | Tablas y 6 preguntas sembradas | ✅ |
