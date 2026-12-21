@@ -73,6 +73,16 @@ class EnvioTest extends TestCase
         $this->assertDatabaseCount('respuestas', 0);
     }
 
+    public function test_un_comentario_de_500_caracteres_se_guarda(): void
+    {
+        $pregunta = $this->crearPregunta();
+        $comentario = str_repeat('a', 500);
+
+        $this->postJson('/api/envios', ['respuestas' => [
+            $this->respuestaPara($pregunta, ['comentario' => $comentario]),
+        ]])->assertCreated()->assertJsonPath('respuestas.0.comentario', $comentario);
+    }
+
     public function test_una_opcion_de_otra_pregunta_se_rechaza(): void
     {
         $primera = $this->crearPregunta();
