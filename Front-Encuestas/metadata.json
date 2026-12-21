@@ -1,0 +1,6 @@
+{
+  "name": "Guía de Negocio — Encuesta para emprendedores",
+  "description": "Prototipo interactivo para configurar y responder una encuesta de orientación para personas que quieren abrir un negocio, con sugerencias inmediatas por respuesta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
