@@ -61,3 +61,11 @@ Sin regla de 500 caracteres: queda para el TDD de la Fase 6.
 3. Añadir `opcionId` a `Respuesta` y enviarlo desde `Encuesta.tsx`. El diseño no cambia.
 4. `lint`, `build` y recorrido de los 4 casos en un navegador automatizado.
 5. PR, capturas F5-01 a F5-06 y merge.
+
+## Fase 6 — Pruebas y TDD · `test/backend-feature-tests` (2026-12-20)
+
+1. Pruebas de funcionalidad de lo existente, con SQLite en memoria y `RefreshDatabase`: envíos, preguntas inactivas, permisos y login.
+2. **Rojo:** solo la prueba del comentario de 501 caracteres, con su commit.
+3. **Verde:** `max:500` en el FormRequest.
+4. **Refactor:** extraer el límite y los mensajes, y correr toda la suite.
+5. PR, capturas F6-01 a F6-04 (una en cada paso) y merge.

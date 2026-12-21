@@ -9,6 +9,9 @@ use Illuminate\Validation\Validator;
 
 class GuardarEnvioRequest extends FormRequest
 {
+    /** Coincide con el tamaño de la columna y con el límite del formulario del front. */
+    public const LONGITUD_MAXIMA_COMENTARIO = 500;
+
     private ?Collection $preguntas = null;
 
     public function authorize(): bool
@@ -20,10 +23,24 @@ class GuardarEnvioRequest extends FormRequest
     {
         return [
             'respuestas' => ['required', 'array', 'min:1'],
+            ...$this->reglasDeCadaRespuesta(),
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'respuestas.*.comentario.max' => 'El comentario no puede superar :max caracteres.',
+        ];
+    }
+
+    private function reglasDeCadaRespuesta(): array
+    {
+        return [
             'respuestas.*' => ['required', 'array'],
             'respuestas.*.preguntaId' => ['required', 'integer', 'distinct'],
             'respuestas.*.opcionId' => ['required', 'integer'],
-            'respuestas.*.comentario' => ['nullable', 'string'],
+            'respuestas.*.comentario' => ['nullable', 'string', 'max:'.self::LONGITUD_MAXIMA_COMENTARIO],
         ];
     }
 

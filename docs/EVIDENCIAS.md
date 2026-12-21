@@ -23,3 +23,7 @@
 | F5-04 | 5 | Pregunta desactivada ya no aparece | ✅ |
 | F5-05 | 5 | `POST /api/envios` con estado 201 en Network | ✅ |
 | F5-06 | 5 | Vista móvil con el menú abierto | ✅ |
+| F6-01 | 6 | Pruebas de lo existente en PASS | ✅ |
+| F6-02 | 6 | TDD rojo: comentario de 501 caracteres en FAIL | ✅ |
+| F6-03 | 6 | TDD verde: la misma prueba en PASS | ✅ |
+| F6-04 | 6 | Suite completa en PASS tras el refactor | ✅ |
