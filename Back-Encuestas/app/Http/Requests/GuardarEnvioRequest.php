@@ -23,7 +23,7 @@ class GuardarEnvioRequest extends FormRequest
             'respuestas.*' => ['required', 'array'],
             'respuestas.*.preguntaId' => ['required', 'integer', 'distinct'],
             'respuestas.*.opcionId' => ['required', 'integer'],
-            'respuestas.*.comentario' => ['nullable', 'string'],
+            'respuestas.*.comentario' => ['nullable', 'string', 'max:500'],
         ];
     }
 
