@@ -83,3 +83,10 @@ Sin regla de 500 caracteres: queda para el TDD de la Fase 6.
 2. Construir `encuesta-api:<sha>`, exportarla comprimida y subirla como artefacto.
 3. Confirmar que la imagen no contiene `.env`.
 4. PR, merge y, con la ejecución de `main` en verde, capturas F8-01 y F8-02.
+
+## Fase 9 — Persistencia, README y cierre · `docs/readme-and-persistence` (2026-12-21)
+
+1. Probar `preparar.ps1` desde un clon limpio y escribir el README completo.
+2. Registrar un envío desde el front, apagar sin `-v`, levantar y comprobar que sigue.
+3. Capturas F9-01 a F9-04, PR y merge.
+4. Capturas F9-05 y F9-06 (necesitan todo fusionado) y un PR breve para registrarlas.
