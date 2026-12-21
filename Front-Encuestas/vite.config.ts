@@ -14,4 +14,10 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, '.'),
     },
   },
+  server: {
+    // En desarrollo, las peticiones a /api se reenvían al back.
+    proxy: {
+      '/api': 'http://localhost:8000',
+    },
+  },
 });
