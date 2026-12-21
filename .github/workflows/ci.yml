@@ -1,0 +1,60 @@
+name: Integración continua
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Pruebas del back
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Back-Encuestas
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, bcmath, zip
+          coverage: none
+
+      - name: Instalar dependencias
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Preparar el entorno
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      # phpunit.xml fuerza SQLite en memoria: no hace falta una base de datos
+      - name: Ejecutar pruebas
+        run: php artisan test
+
+  frontend-build:
+    name: Compilación del front
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Front-Encuestas
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Front-Encuestas/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Revisar tipos
+        run: npm run lint
+
+      - name: Compilar
+        run: npm run build
