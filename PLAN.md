@@ -76,3 +76,10 @@ Sin regla de 500 caracteres: queda para el TDD de la Fase 6.
 2. Trabajo `backend-tests`: PHP 8.3, Composer y `php artisan test` con SQLite.
 3. Trabajo `frontend-build`: Node 22, `npm ci`, `lint` y `build`.
 4. PR, esperar los checks en verde, capturas F7-01 y F7-02 y merge.
+
+## Fase 8 — Entrega continua · `ci/docker-image-delivery` (2026-12-21)
+
+1. Trabajo `docker-image`, solo en `push` a `main` y después de pruebas y compilación.
+2. Construir `encuesta-api:<sha>`, exportarla comprimida y subirla como artefacto.
+3. Confirmar que la imagen no contiene `.env`.
+4. PR, merge y, con la ejecución de `main` en verde, capturas F8-01 y F8-02.
