@@ -58,3 +58,27 @@ jobs:
 
       - name: Compilar
         run: npm run build
+
+  # Entrega continua: solo si las pruebas y la compilación pasan en main
+  docker-image:
+    name: Imagen Docker de la API
+    needs: [backend-tests, frontend-build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Back-Encuestas/.dockerignore deja fuera los archivos .env
+      - name: Construir la imagen
+        run: docker build -t encuesta-api:${{ github.sha }} Back-Encuestas
+
+      - name: Exportar la imagen
+        run: docker save encuesta-api:${{ github.sha }} | gzip > encuesta-api-${{ github.sha }}.tar.gz
+
+      - name: Publicar el artefacto
+        uses: actions/upload-artifact@v7
+        with:
+          name: encuesta-api-${{ github.sha }}
+          path: encuesta-api-${{ github.sha }}.tar.gz
+          compression-level: 0
+          if-no-files-found: error
