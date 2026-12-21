@@ -10,7 +10,9 @@ class EsAdministrador
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->esAdministrador(), 403, 'No tienes permisos de administrador.');
+        if (! $request->user()?->esAdministrador()) {
+            return response()->json(['message' => 'No tienes permisos de administrador.'], 403);
+        }
 
         return $next($request);
     }

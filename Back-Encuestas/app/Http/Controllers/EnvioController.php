@@ -6,10 +6,19 @@ use App\Http\Requests\GuardarEnvioRequest;
 use App\Http\Resources\EnvioResource;
 use App\Models\Envio;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 
 class EnvioController extends Controller
 {
+    /** Del más reciente al más antiguo. */
+    public function listar(): AnonymousResourceCollection
+    {
+        return EnvioResource::collection(
+            Envio::with('respuestas')->orderByDesc('fecha_envio')->orderByDesc('id')->get(),
+        );
+    }
+
     public function guardar(GuardarEnvioRequest $request): JsonResponse
     {
         // Todo o nada: si falla una respuesta no queda ningún registro parcial
